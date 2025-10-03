@@ -62,7 +62,7 @@ export default function App() {
       <Confetti width={windowSize.width} height={windowSize.height} />
       <div className="relative">
         {/* Background music */}
-        <audio ref={audioRef} autoPlay loop  src={birthdayMusic} />
+        <audio ref={audioRef} autoPlay loop src={birthdayMusic} />
 
         {/* Music control button */}
         <button
@@ -161,10 +161,18 @@ export default function App() {
                   <img
                     src={img}
                     alt={titles[idx]}
-                    className="w-full h-48 sm:h-56 md:h-64 object-cover rounded-lg mb-4"
+                    className="w-full sm:h-56 md:h-64 lg:h-72 object-contain rounded-lg mb-4"
                   />
                   <h3
-                    className={`text-lg sm:text-xl font-semibold text-${colors[idx]}`}
+                    className={`text-lg sm:text-xl font-semibold ${
+                      colors[idx] === "pink-600"
+                        ? "text-pink-600"
+                        : colors[idx] === "blue-600"
+                        ? "text-blue-600"
+                        : colors[idx] === "red-600"
+                        ? "text-red-600"
+                        : "text-green-600"
+                    }`}
                   >
                     {titles[idx]}
                   </h3>
